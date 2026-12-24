@@ -8,9 +8,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,20 +18,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.example.clientserver.R
+import com.example.clientserver.navigation.Screen
 import com.example.clientserver.ui.theme.PurpleGrey40
 import com.example.clientserver.ui.theme.PurpleGrey80
+import kotlinx.coroutines.delay
 
 @Composable
 fun SplashScreen(
-    navController: NavHostController
+    navController: NavHostController,
+    splashViewModel: SplashViewModel = hiltViewModel()
 ) {
+    val onBoardingCompleted by splashViewModel.onBoardingCompleted.collectAsState()
+    LaunchedEffect(Unit) {
+        delay(2000L)
+        navController.popBackStack()
+        if (onBoardingCompleted) navController.navigate(Screen.Home.route) else navController.navigate(
+            Screen.Welcome.route)
+    }
     Splash()
 }
 
