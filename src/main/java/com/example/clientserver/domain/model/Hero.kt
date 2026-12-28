@@ -3,8 +3,10 @@ package com.example.clientserver.domain.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.clientserver.utils.Constants.HERO_DATABASE_TABLE
+import kotlinx.serialization.Serializable
 
 @Entity(tableName = HERO_DATABASE_TABLE)
+@Serializable
 data class Hero(
     @PrimaryKey(autoGenerate = false) val id: Int,
     val name: String,
